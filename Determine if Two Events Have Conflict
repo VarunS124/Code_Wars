@@ -1,0 +1,30 @@
+class Solution {
+    public boolean haveConflict(String[] event1, String[] event2) {
+
+        //hour
+        int e1sh=Integer.parseInt(event1[0].substring(0,2));
+        int e1eh=Integer.parseInt(event1[1].substring(0,2));
+        int e2sh=Integer.parseInt(event2[0].substring(0,2));
+        int e2eh=Integer.parseInt(event2[1].substring(0,2));
+
+        //minutes
+        int e1sm=Integer.parseInt(event1[0].substring(3,5));
+        int e1em=Integer.parseInt(event1[1].substring(3,5));
+        int e2sm=Integer.parseInt(event2[0].substring(3,5));
+        int e2em=Integer.parseInt(event2[1].substring(3,5));
+
+        if(e2sh<e1sh && e2eh<e1sh){
+            return false;
+        }
+        else if((e2sh>e1eh && e2eh>e1eh)){
+            return false;
+        }
+        else if(e2sh==e1eh && e2sm>e1em){
+            return false;
+        }
+        else if(e2eh==e1sh && e1sm>e2em){
+            return false;
+        }
+        return true;
+    }
+}
